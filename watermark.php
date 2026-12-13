@@ -71,7 +71,7 @@ class watermark extends Module
     {
         $this->name = 'watermark';
         $this->tab = 'administration';
-        $this->version = '2.1.0';
+        $this->version = '2.1.1';
         $this->author = 'Cyberscorp';
 
         $this->bootstrap = true;
@@ -412,7 +412,7 @@ RewriteRule [0-9/]+/[0-9]+\\.(jpg|png|webp)$ - [F]
     {
         $image = new Image($params['id_image']);
         $image->id_product = $params['id_product'];
-        $base = _PS_PROD_IMG_DIR_ . $image->getExistingImgPath();
+        $base = $this->getProductImageDir() . $image->getExistingImgPath();
 
         // The original is normally a .jpg, but .png / .webp originals are supported too.
         $sourceExt = $this->findOriginalExtension($base);
@@ -465,6 +465,27 @@ RewriteRule [0-9/]+/[0-9]+\\.(jpg|png|webp)$ - [F]
         }
 
         return $return;
+    }
+
+    /**
+     * Absolute path (with trailing slash) of the product images directory.
+     * _PS_PROD_IMG_DIR_ was removed in PrestaShop 9, so fall back to the other constants.
+     *
+     * @return string
+     */
+    private function getProductImageDir()
+    {
+        if (defined('_PS_PRODUCT_IMG_DIR_')) {
+            return _PS_PRODUCT_IMG_DIR_;
+        }
+        if (defined('_PS_PROD_IMG_DIR_')) {
+            return _PS_PROD_IMG_DIR_;
+        }
+        if (defined('_PS_IMG_DIR_')) {
+            return _PS_IMG_DIR_ . 'p/';
+        }
+
+        return _PS_ROOT_DIR_ . '/img/p/';
     }
 
     /**

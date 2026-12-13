@@ -1,3 +1,5 @@
+2026-12-13	2.1.1	- Fix: Undefined constant "_PS_PROD_IMG_DIR_" on PrestaShop 9 when regenerating thumbnails (product image dir now resolved via _PS_PRODUCT_IMG_DIR_ / _PS_IMG_DIR_ fallbacks)
+
 2026-10-15	2.1.0	- New: PrestaShop translation system (XLF, domain Modules.Watermark.Admin) for EN, PL, DE, IT, FR, ES
 		- New: module icon (logo.png / logo.gif); author changed to Cyberscorp
 		- Change: "Allowed image formats" messages moved to the module translation domain
